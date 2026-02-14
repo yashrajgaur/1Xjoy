@@ -11,10 +11,8 @@
         :root {
             --primary-blue: #001f3f;
             --primary-gold: #ffcc00;
-            --secondary-gold: #b8860b;
-            --accent-green: #28a745;
+            --dark-gold: #b8860b;
             --glass-bg: rgba(255, 255, 255, 0.1);
-            --modal-bg: rgba(0, 15, 40, 0.95);
         }
 
         * { box-sizing: border-box; }
@@ -26,452 +24,529 @@
             font-family: 'Poppins', sans-serif;
             color: white;
             overflow: hidden;
-            background: var(--primary-blue);
+            background: #0b1120;
         }
 
-        /* --- BACKGROUND & LAYOUT --- */
+        /* --- BACKGROUND --- */
         .hero-section {
-            background: linear-gradient(rgba(0, 5, 20, 0.8), rgba(0, 5, 20, 0.6)), 
-                        url('1X.jpg') no-repeat center center fixed;
-            background-size: cover;
+            background: radial-gradient(circle at center, #1a253a 0%, #000000 100%);
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             position: relative;
-            transition: filter 0.5s ease;
+            perspective: 1000px;
+            overflow: hidden;
         }
 
-        /* Blur class for when modal is active */
-        .hero-section.blurred {
-            filter: blur(8px);
-            pointer-events: none;
-        }
-
-        /* --- LOGIN MODAL (POPUP) --- */
-        .login-overlay {
-            position: fixed;
+        /* --- FLOATING 3D COINS --- */
+        .coin-container {
+            position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .coin-3d {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at 30% 30%, #ffe680 0%, #ffcc00 40%, #b8860b 100%);
+            box-shadow: 
+                inset 0 0 10px rgba(255, 255, 255, 0.5),
+                inset -5px -5px 10px rgba(0,0,0,0.3),
+                5px 10px 20px rgba(0,0,0,0.5);
+            border: 2px solid #ffd700;
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 1000;
-            backdrop-filter: blur(5px);
-            transition: opacity 0.5s ease;
-        }
-
-        .login-card {
-            background: var(--modal-bg);
-            border: 2px solid var(--primary-gold);
-            padding: 40px;
-            border-radius: 20px;
-            width: 90%;
-            max-width: 400px;
-            text-align: center;
-            box-shadow: 0 0 30px rgba(255, 204, 0, 0.3);
-            transform: scale(1);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .login-card h2 {
             font-family: 'Montserrat', sans-serif;
-            color: var(--primary-gold);
-            margin-bottom: 25px;
-            text-transform: uppercase;
-            font-size: 1.8rem;
-        }
-
-        .input-group {
-            position: relative;
-            margin-bottom: 20px;
-        }
-
-        .input-group i {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--primary-gold);
-        }
-
-        .login-input {
-            width: 100%;
-            padding: 15px 15px 15px 45px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 10px;
-            color: white;
-            font-size: 1rem;
-            outline: none;
-            transition: 0.3s;
-        }
-
-        .login-input:focus {
-            border-color: var(--primary-gold);
-            box-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
-        }
-
-        .enter-btn {
-            background: var(--primary-gold);
-            color: var(--primary-blue);
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 50px;
             font-weight: 900;
-            font-size: 1.1rem;
-            cursor: pointer;
-            text-transform: uppercase;
-            transition: 0.3s;
-            margin-top: 10px;
+            color: #d4af37;
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.4), -1px -1px 0px rgba(0,0,0,0.3);
+            z-index: 1;
         }
 
-        .enter-btn:hover {
-            background: white;
-            box-shadow: 0 0 15px white;
+        .coin-3d::after {
+            content: '$';
+            font-size: 60%;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            width: 60%;
+            height: 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.2), 1px 1px 2px rgba(255,255,255,0.3);
         }
 
-        .error-msg {
-            color: #ff4444;
-            font-size: 0.85rem;
-            margin-top: 10px;
-            height: 20px;
-            opacity: 0;
-            transition: opacity 0.3s;
+        @keyframes float3D {
+            0% { transform: translateY(110vh) rotateZ(0deg) rotateX(0deg); }
+            100% { transform: translateY(-20vh) rotateZ(360deg) rotateX(180deg); }
         }
 
-        /* --- MAIN CONTENT CARD --- */
+        /* --- MAIN CARD --- */
         .content-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             padding: 40px 30px;
             border-radius: 30px;
             text-align: center;
             z-index: 10;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
             max-width: 480px;
             width: 90%;
-            opacity: 0; /* Hidden initially */
-            transform: translateY(20px);
-            transition: all 0.8s ease;
+            position: relative;
+            animation: fadeIn 0.8s ease-out forwards;
         }
 
-        .content-card.visible {
-            opacity: 1;
-            transform: translateY(0);
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         h1 {
             font-family: 'Montserrat', sans-serif;
-            font-size: 2.2rem;
+            font-size: 2rem;
             font-weight: 900;
             text-transform: uppercase;
-            margin: 0;
-            background: linear-gradient(to right, #fff, #ccc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            margin: 10px 0;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
         }
 
-        .sub-text {
-            color: #ddd;
-            font-size: 0.9rem;
-            margin-bottom: 25px;
-        }
+        .sub-header { color: #aaa; font-size: 0.9rem; margin-bottom: 20px; }
 
-        /* --- PROMO BOX --- */
         .promo-container {
-            background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2));
-            border: 2px dashed var(--primary-gold);
+            background: #111;
+            border: 2px dashed #333;
             padding: 20px;
-            border-radius: 15px;
+            border-radius: 12px;
             margin: 25px 0;
             cursor: pointer;
             position: relative;
-            transition: 0.3s;
             overflow: hidden;
+            transition: all 0.3s;
         }
 
         .promo-container:hover {
-            background: rgba(255, 204, 0, 0.05);
-            transform: scale(1.02);
-            border-style: solid;
-        }
-
-        .promo-label {
-            font-size: 0.8rem;
-            color: #aaa;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 5px;
-            display: block;
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
         }
 
         .promo-code {
             font-family: 'Montserrat', sans-serif;
-            font-size: 2rem;
+            font-size: 2.2rem;
             font-weight: 900;
             color: var(--primary-gold);
-            letter-spacing: 3px;
-            text-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+            letter-spacing: 2px;
+            filter: blur(15px);
+            transition: filter 0.4s ease;
+            user-select: none;
+            display: block;
         }
 
-        .copy-hint {
-            font-size: 0.75rem;
-            color: white;
-            background: var(--success-green);
-            padding: 2px 8px;
-            border-radius: 4px;
+        .promo-code.revealed {
+            filter: blur(0);
+            user-select: all;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+        }
+
+        .click-text {
             position: absolute;
-            top: 10px;
-            right: 10px;
-            opacity: 0;
-            transition: 0.3s;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.85rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            pointer-events: none;
+            transition: opacity 0.3s;
         }
-        
-        .promo-container:hover .copy-hint { opacity: 1; }
 
-        /* --- CTA BUTTON --- */
         .cta-button {
             background: linear-gradient(90deg, #28a745, #208e3b);
             color: white;
-            padding: 18px 40px;
-            font-size: 1.2rem;
+            padding: 16px 50px;
+            font-size: 1.1rem;
             text-decoration: none;
             border-radius: 50px;
-            font-weight: 800;
+            font-weight: 700;
             display: inline-block;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(40, 167, 69, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
             text-transform: uppercase;
             letter-spacing: 1px;
-            position: relative;
-            overflow: hidden;
         }
 
-        .cta-button::after {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            transition: 0.5s;
-        }
-
-        .cta-button:hover::after { left: 100%; }
-        
         .cta-button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.5);
+            box-shadow: 0 10px 25px rgba(40, 167, 69, 0.6);
         }
 
-        /* --- SOCIAL ICONS --- */
-        .social-icons { margin-top: 35px; }
-        .social-icons a {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            width: 45px;
-            height: 45px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            color: white;
-            font-size: 1.2rem;
-            margin: 0 10px;
-            text-decoration: none;
-            transition: 0.3s;
-            border: 1px solid transparent;
-        }
-        .social-icons a:hover {
-            background: var(--primary-gold);
-            color: var(--primary-blue);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3);
-        }
-
-        /* --- COINS ANIMATION --- */
-        .coin {
+        /* --- FIRECRACKER --- */
+        .particle {
             position: absolute;
-            width: 45px;
-            height: 45px;
-            background: radial-gradient(circle, #ffe066 0%, #ffcc00 100%);
-            border: 2px solid #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            color: #b8860b;
-            font-size: 14px;
-            box-shadow: 0 0 15px rgba(255,204,0,0.6);
             pointer-events: none;
-            z-index: 1;
-            opacity: 0;
-            animation: floatUp linear forwards; 
+            animation: shoot 1s ease-out forwards;
+            z-index: 999;
         }
 
-        @keyframes floatUp {
-            0% { transform: translateY(110vh) rotate(0deg) scale(0.8); opacity: 0; }
-            10% { opacity: 1; }
-            100% { transform: translateY(-10vh) rotate(720deg) scale(1.2); opacity: 0; }
+        @keyframes shoot {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(720deg); opacity: 0; }
         }
 
-        @media (max-width: 600px) {
-            h1 { font-size: 1.8rem; }
-            .promo-code { font-size: 1.5rem; }
-            .login-card { padding: 30px 20px; }
+        .social-icons { margin-top: 30px; opacity: 0.5; }
+        .social-icons i { margin: 0 10px; font-size: 1.2rem; cursor: pointer; transition: 0.3s;}
+        .social-icons i:hover { color: var(--primary-gold); opacity: 1; }
+
+        /* --- BOTTOM POP-UP (TOAST) --- */
+        #bottomToast {
+            position: fixed;
+            bottom: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 420px;
+            background: #ffffff;
+            color: #333;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            transition: bottom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1001;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-top: 5px solid var(--primary-gold);
         }
+
+        #bottomToast.show { bottom: 30px; }
+
+        .toast-msg {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .timer-display {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #d32f2f;
+            background: #f8d7da;
+            padding: 5px 20px;
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        /* --- PLAYER ID MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            animation: fadeInModal 0.3s ease-out;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: #0f172a;
+            border: 2px solid var(--primary-gold);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 0 50px rgba(255, 204, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-content h3 {
+            color: var(--primary-gold);
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .modal-content p {
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #333;
+            background: #1e293b;
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 20px;
+            outline: none;
+            transition: 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .modal-input:focus {
+            border-color: var(--primary-gold);
+            background: #000;
+        }
+
+        .modal-btn {
+            background: var(--primary-gold);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+            background: #ffdb4d;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #666;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+        .close-modal:hover { color: #fff; }
+
+        .error-msg {
+            color: #ff4444;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            display: none;
+        }
+
     </style>
 </head>
 <body>
 
-    <div id="loginOverlay" class="login-overlay">
-        <div class="login-card">
-            <div style="font-size: 3rem; color: #ffcc00; margin-bottom: 10px;">
-                <i class="fas fa-crown"></i>
-            </div>
-            <h2>VIP Access</h2>
+    <div class="hero-section" id="hero">
+        <div class="coin-container" id="coinContainer"></div>
+
+        <div class="content-card" id="card">
+            <i class="fas fa-gift" style="font-size: 3rem; color: #ffcc00; margin-bottom: 10px; filter: drop-shadow(0 0 15px rgba(255,215,0,0.5));"></i>
             
-            <div class="input-group">
-                <i class="fas fa-user"></i>
-                <input type="text" id="playerName" class="login-input" placeholder="Full Name">
-            </div>
+            <h1>Get Your Bonus</h1>
+            <p class="sub-header">Exclusive reward for new players</p>
+
+            <p style="color:#ddd; margin: 0; font-size: 0.9rem;">YOUR PROMO CODE</p>
             
-            <div class="input-group">
-                <i class="fas fa-id-card"></i>
-                <input type="number" id="playerId" class="login-input" placeholder="1X Player ID">
+            <div class="promo-container" id="promoContainer" onclick="handleRevealClick(this)">
+                <span id="promoText" class="promo-code">BIJOYLUCK</span>
+                <span id="clickLabel" class="click-text">Click to Reveal Code</span>
             </div>
 
-            <button class="enter-btn" onclick="validateLogin()">Enter Site</button>
-            <div id="errorMsg" class="error-msg">Please fill in all fields</div>
+            <a href="#" class="cta-button">Claim Now <i class="fas fa-arrow-right"></i></a>
+
+            <div class="social-icons">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-telegram-plane"></i>
+            </div>
         </div>
     </div>
 
-    <div class="hero-section blurred" id="hero">
-        
-        <div class="content-card" id="mainContent">
+    <div id="idModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeModal()">&times;</div>
+            <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--primary-gold); margin-bottom: 15px;"></i>
+            <h3>Enter Player ID</h3>
+            <p>Verify your ID to unlock the code. <br>This can only be done once.</p>
             
-            <i class="fas fa-gift" style="font-size: 3rem; color: #ffcc00; margin-bottom: 15px; filter: drop-shadow(0 0 10px gold);"></i>
-            
-            <h1>Get Your Bonus</h1>
-            <p class="sub-text">Exclusive reward for <span id="displayPlayerName" style="color:var(--primary-gold); font-weight:bold;">Player</span></p>
-
-            <div class="promo-container" onclick="copyPromo()">
-                <div class="copy-hint">CLICK TO COPY</div>
-                <span class="promo-label">Your Promo Code</span>
-                <span id="promoText" class="promo-code">BIJOYLUCK</span>
-            </div>
-
-            <a href="YOUR_WEBSITE_LINK" class="cta-button">CLAIM NOW <i class="fas fa-arrow-right" style="margin-left:8px;"></i></a>
-
-            <div class="social-icons">
-                <a href="https://www.facebook.com/profile.php?id=61586657170632"><i class="fab fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/1xgiveaway/"><i class="fab fa-instagram"></i></a>
-                <a href="https://t.me/onexgiveaway"><i class="fab fa-telegram-plane"></i></a>
-            </div>
+            <input type="text" id="playerIdInput" class="modal-input" placeholder="ID: 12345678" maxlength="15">
+            <button class="modal-btn" onclick="submitPlayerId()">Unlock Bonus</button>
+            <div id="modalError" class="error-msg">Please enter a valid Player ID</div>
         </div>
+    </div>
+
+    <div id="bottomToast">
+        <div class="toast-msg">Come in and grab it now! Hurry before it's all gone!</div>
+        <div id="countdown" class="timer-display">60:00</div>
     </div>
 
     <script>
-        // --- 1. LOGIN & VALIDATION LOGIC ---
-        function validateLogin() {
-            const name = document.getElementById('playerName').value.trim();
-            const id = document.getElementById('playerId').value.trim();
-            const errorDiv = document.getElementById('errorMsg');
-            const overlay = document.getElementById('loginOverlay');
-            const hero = document.getElementById('hero');
-            const mainContent = document.getElementById('mainContent');
+        // --- 1. COIN ANIMATION ---
+        function initCoins() {
+            const container = document.getElementById('coinContainer');
+            const coinCount = 20;
 
-            if (name === "" || id === "") {
-                errorDiv.style.opacity = "1";
-                // Shake animation for error
-                document.querySelector('.login-card').style.transform = "translateX(5px)";
-                setTimeout(() => {
-                    document.querySelector('.login-card').style.transform = "translateX(0)";
-                }, 100);
-            } else {
-                // SUCCESS:
-                // 1. Update personalization
-                document.getElementById('displayPlayerName').innerText = name;
-                
-                // 2. Hide Modal & Unblur
-                overlay.style.opacity = "0";
-                setTimeout(() => { overlay.style.display = "none"; }, 500);
-                hero.classList.remove('blurred');
-                
-                // 3. Show Content
-                setTimeout(() => {
-                    mainContent.classList.add('visible');
-                }, 300);
-
-                // 4. Trigger Voice & Coins
-                initVoice(name);
-                startCoins();
-            }
-        }
-
-        // --- 2. VOICE GREETING ---
-        function initVoice(name) {
-            if ('speechSynthesis' in window) {
-                const msg = new SpeechSynthesisUtterance();
-                msg.text = "Welcome to 1X, " + name + ". Get your bonus now.";
-                msg.rate = 0.9;
-                msg.pitch = 1;
-                // Try to use a better voice if available
-                const voices = window.speechSynthesis.getVoices();
-                // Prefer an English voice
-                const enVoice = voices.find(v => v.lang.includes('en'));
-                if(enVoice) msg.voice = enVoice;
-                
-                window.speechSynthesis.speak(msg);
-            }
-        }
-
-        // --- 3. COPY PROMO CODE ---
-        function copyPromo() {
-            const promo = document.getElementById("promoText").innerText;
-            navigator.clipboard.writeText(promo).then(() => {
-                // Visual feedback instead of alert
-                const originalText = document.querySelector('.promo-label').innerText;
-                document.querySelector('.promo-label').innerText = "COPIED TO CLIPBOARD!";
-                document.querySelector('.promo-label').style.color = "#28a745";
-                
-                setTimeout(() => {
-                    document.querySelector('.promo-label').innerText = originalText;
-                    document.querySelector('.promo-label').style.color = "#aaa";
-                }, 2000);
-            });
-        }
-
-        // --- 4. OPTIMIZED COIN ANIMATION ---
-        function startCoins() {
-            const hero = document.getElementById('hero');
-            
-            function createCoin() {
+            for (let i = 0; i < coinCount; i++) {
                 const coin = document.createElement('div');
-                coin.className = 'coin';
-                coin.innerText = '1X';
+                coin.classList.add('coin-3d');
                 
-                // Random position and speed
-                coin.style.left = Math.random() * 95 + 'vw';
-                const duration = Math.random() * 5 + 5; // 5 to 10 seconds
-                coin.style.animationDuration = duration + 's';
+                const size = Math.random() * 60 + 40; 
+                const left = Math.random() * 100; 
+                const duration = Math.random() * 10 + 5; 
+                const delay = Math.random() * 5; 
+                const blur = Math.random() < 0.3 ? 2 : (Math.random() < 0.6 ? 0 : 4); 
                 
-                hero.appendChild(coin);
-                
-                // Clean up DOM after animation finishes
-                setTimeout(() => {
-                    coin.remove();
-                }, duration * 1000);
+                coin.style.width = `${size}px`;
+                coin.style.height = `${size}px`;
+                coin.style.left = `${left}%`;
+                coin.style.filter = `blur(${blur}px)`;
+                coin.style.animation = `float3D ${duration}s linear infinite -${delay}s`;
+                coin.style.opacity = Math.random() * 0.5 + 0.5;
+
+                container.appendChild(coin);
+            }
+        }
+
+        // --- 2. CLAIM STATUS CHECK (ON LOAD) ---
+        window.onload = function() {
+            initCoins();
+            // Check if user already claimed
+            if(localStorage.getItem('bonusClaimed') === 'true') {
+                showClaimedState();
+            }
+        };
+
+        function showClaimedState() {
+            const codeEl = document.getElementById('promoText');
+            const labelEl = document.getElementById('clickLabel');
+            const container = document.getElementById('promoContainer');
+
+            // Set UI to "already revealed" state without animation
+            codeEl.classList.add('revealed');
+            labelEl.style.display = 'none';
+            container.style.cursor = 'default';
+            container.onclick = null; // Disable click
+        }
+
+        // --- 3. REVEAL CLICK HANDLER ---
+        function handleRevealClick(element) {
+            // Check again for safety
+            if(localStorage.getItem('bonusClaimed') === 'true') return;
+
+            // Open Modal instead of revealing immediately
+            document.getElementById('idModal').style.display = 'flex';
+        }
+
+        // --- 4. MODAL LOGIC ---
+        function closeModal() {
+            document.getElementById('idModal').style.display = 'none';
+            document.getElementById('modalError').style.display = 'none';
+        }
+
+        function submitPlayerId() {
+            const input = document.getElementById('playerIdInput').value;
+            const error = document.getElementById('modalError');
+
+            // Simple validation
+            if(input.length < 3) {
+                error.style.display = 'block';
+                return;
             }
 
-            // Create a new coin every 600ms
-            setInterval(createCoin, 600);
+            // Success: Save to storage so they can't do it again
+            localStorage.setItem('bonusClaimed', 'true');
+            
+            // Close Modal
+            closeModal();
+
+            // Trigger the original reveal sequence
+            triggerRevealSequence();
+        }
+
+        // --- 5. REVEAL ANIMATION SEQUENCE ---
+        function triggerRevealSequence() {
+            const codeEl = document.getElementById('promoText');
+            const labelEl = document.getElementById('clickLabel');
+            const container = document.getElementById('promoContainer');
+
+            // UI Reveal
+            codeEl.classList.add('revealed');
+            labelEl.style.opacity = '0';
+            
+            // Firecracker
+            createFirework(container);
+
+            // Show Bottom Toast & Start Timer
+            document.getElementById('bottomToast').classList.add('show');
+            startTimer(3600);
+        }
+
+        // --- 6. FIREWORKS ---
+        function createFirework(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const colors = ['#ffcc00', '#ffffff', '#ffd700', '#ff4500'];
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const size = Math.random() * 8 + 4;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                particle.style.left = `${centerX}px`;
+                particle.style.top = `${centerY}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 200 + 100; 
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+
+                particle.style.setProperty('--tx', `${tx}px`);
+                particle.style.setProperty('--ty', `${ty}px`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        // --- 7. TIMER ---
+        function startTimer(duration) {
+            let timer = duration, minutes, seconds;
+            const display = document.getElementById('countdown');
+            updateDisplay();
+
+            const interval = setInterval(function () {
+                if (--timer < 0) {
+                    clearInterval(interval);
+                    display.textContent = "EXPIRED";
+                    return;
+                }
+                updateDisplay();
+            }, 1000);
+
+            function updateDisplay() {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+                display.textContent = (minutes < 10 ? "0" + minutes : minutes) + ":" + (seconds < 10 ? "0" + seconds : seconds);
+            }
         }
     </script>
-
 </body>
 </html>
